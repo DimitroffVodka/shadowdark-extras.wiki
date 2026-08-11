@@ -41,6 +41,7 @@ a session actually calls for it.
 | [Inventory & Trading](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Inventory-and-Trading) | Containers, identification, bulk selection, inventory styles, coins, and player transfers |
 | [Carousing](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Carousing) | Original and Expanded modes, custom tables, costs, outcome application, and the log |
 | [Canvas & Table Tools](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Canvas-and-Table-Tools) | Token toolbar, light tracker, drawing tools, SDX Roller, scene navigation, overlays, and scene transfer |
+| [Theater of the Mind](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Theater-of-the-Mind) | ToM presentation scenes, arena grids, video overlays, the nav bar, and the stage — with [live demo](https://dimitroffvodka.github.io/shadowdark-extras/docs/demo/theater-of-the-mind.html) |
 
 ## Characters and creatures
 
@@ -55,13 +56,14 @@ a session actually calls for it.
 |---|---|
 | [Map Generators](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Map-Generators) | Realm, city, village, cave/glade, dungeon, and dwelling generators with Foundry scene import |
 | [Hexcrawls & Dungeons](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Hexcrawls-and-Dungeons) | Hex formatting and painting, procedural terrain, POIs, fog, coordinates, dungeon painting, biomes, decor, and multi-level tools |
-| [Journal Tools & Pins](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Journal-Tools-and-Pins) | Multi-page character notes, placeable notes, journal pins and folders, map-note conversion, and narration |
+| [Journal Tools & Pins](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Journal-Tools-and-Pins) | Multi-page character notes, placeable notes, journal pins and folders, map-note conversion, and narration — see [Journal Pins](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Journal-Pins) ([live demo](https://dimitroffvodka.github.io/shadowdark-extras/docs/demo/journal-pins.html)) |
 | [Easy Reference](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Easy-Reference) | ProseMirror inserts for NPC cards, item cards, roll tables, checks, and dice |
 
 ## Reference
 
 | Page | What it covers |
 |---|---|
+| [Feature Manager](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Feature-Manager) | Master enable/disable for every SDX feature (GM only, reload required) |
 | [Installation & Setup](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Installation-and-Setup) | Supported versions, dependencies, permissions, updates, and disabling |
 | [Settings Reference](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Settings-Reference) | Visible settings, configuration menus, defaults, scopes, and reload requirements |
 | [Compendium Packs](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Compendium-Packs) | The four bundled SDX packs and safe customization practices |

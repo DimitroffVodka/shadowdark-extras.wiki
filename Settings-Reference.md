@@ -2,9 +2,10 @@
 
 [← Wiki home](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Home)
 
-Every setting and GM configuration menu the module registers, verified live in
-world `0100` on Foundry **14.365** with module **6.10.53**: **157 registered
-settings, 17 settings menus**.
+Every setting and GM configuration menu the module registers — snapshot-verified on
+module **6.11.0** (Foundry **14**, Shadowdark **4.0.6**): **144 static settings, 18 configuration menus**
+(plus up to 18 dynamic keys and 3 optional-module settings depending on world state — a live world on
+6.11.0 shows 159 settings without Automated Animations, 162 with it).
 
 **World** settings apply to everyone in the world. **Client** settings belong
 to one browser and user. Where a row says "Reload", the setting asks for a
@@ -16,6 +17,12 @@ Controls) → Detach** pops any of them into its own browser window; the same
 menu shows **Attach** to dock it back. There are no module-custom pop-out
 buttons.
 
+> **Feature Manager owns this page.** Most menus and many settings below are
+> gated by **Configure Settings → Shadowdark Extras → Feature Manager** ([Feature Manager](https://github.com/DimitroffVodka/shadowdark-extras/wiki/Feature-Manager) · `featureManagerMenu` · `FeatureManagerApp` · **Configure Features**, GM only, reload required).
+> Disabling a feature there hides its menu, its settings, its hooks/sockets, and its tray controls
+> without deleting stored data (journal pages, actor/item flags, Regions, style values, etc.).
+> Re-enable and reload to bring it back.
+
 ---
 
 ## Configuration menus
@@ -24,6 +31,7 @@ Each of these opens a dedicated editor instead of flipping one checkbox.
 
 | Menu | Key | What it configures |
 |---|---|---|
+| **Feature Manager** | `featureManagerMenu` | Master enable/disable for every SDX feature — hooks, sheets, tray tabs, sockets, animations (GM only, reload required) — shows as **Configure Features** |
 | **Configure Sheet Locks** | `sheetLockMenu` | Which player-sheet fields and item operations are locked |
 | **Configure Animations** | `animationFxListMenu` | Animation FX master presets, categories, sound, ambient effects |
 | **Configure Combat Settings** | `combatSettingsMenu` | Damage cards, auto-application, targets, multipliers, range, untargeting |
@@ -52,11 +60,27 @@ sheet header button.
 
 ---
 
+## Feature Manager
+
+**Feature Manager** · `featureManagerMenu` · `FeatureManagerApp` · button label **Configure Features** (GM only, reload required)
+
+Master switchboard for the whole module. Open **Configure Settings → Shadowdark Extras → Feature Manager**,
+tick the SDX Tray tabs and tools you recognize (Scenes, Party, Pins, Notes, Hexes, Dungeons, Decor and the
+handle tools), keep the collapsed **Advanced & Hidden Features** enabled unless you mean to turn off underlying
+automation, then **Save Feature Settings** and reload when Foundry prompts you.
+
+- **World, hidden, requires reload** — stored in `disabledFeatures` (`Array`, default `[]`, `config: false`). No direct toggle lives in Configure Settings — only this editor writes it.
+- **What disabling does** — the feature's menu, settings, hooks, libWrapper patches, sockets, templates, and tray controls do not initialize. Stored data stays (container flags, journal pin pages, aura Regions, carousing sessions, style values, granted advancements, etc.).
+- **Blocked by dependency** — some features depend on another (e.g. Decor → Hexes, Per-Item Animation Overrides → Animation FX, Template Effects/Auras/Spell Configs → Spell Activity System). Disabling the parent disables the child and the UI shows “Also blocked because … is disabled.”
+- **Where the choice previews come from** — `assets/feature-manager/*.webp` (one per visible choice).
+
+---
+
 ## Sheet Lock Configuration
 
 **Configure Sheet Locks** · `sheetLockMenu` · `SheetLockConfig`
 
-![Sheet Lock Configuration — General, Attributes, Items & Inventory, and Effects sections](images/sheet-lock-config.webp)
+![Sheet Lock Configuration — General, Attributes, Items & Inventory, and Effects sections](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/sheet-lock-config.webp)
 
 - **General** — Lock XP (`xp`), Lock Coins (`coins`).
 - **Attributes** — Lock HP (`hp`), Lock Stats/Ability Scores (`stats`), Lock Luck (`luck`).
@@ -70,7 +94,7 @@ still accept sanctioned transfers (the trade window, Transfer to Player).
 
 **Configure Animations** · `animationFxListMenu` · `AnimationFxListApp`
 
-![Animation FX Master List — preset table with previews, categories, and sound controls](images/animation-fx-master-list.webp)
+![Animation FX Master List — preset table with previews, categories, and sound controls](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/animation-fx-master-list.webp)
 
 The master list assigns animations to items by name; each preset matches many
 items via a regex pattern (most-specific match wins). A per-item override on
@@ -88,7 +112,7 @@ than in the normal settings list.
 
 **Configure Combat Settings** · `combatSettingsMenu` · `CombatSettingsApp`
 
-![Combat Settings — damage card options, sub-settings, and multipliers](images/combat-settings.webp)
+![Combat Settings — damage card options, sub-settings, and multipliers](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/combat-settings.webp)
 
 **Damage Card Settings**
 
@@ -122,7 +146,7 @@ entry, which is a different thing from applying zero damage.
 
 **Configure Effects** · `effectsSettingsMenu` · `EffectsSettingsApp`
 
-![Effects & Conditions — the Silenced collapsible category](images/effects-settings.webp)
+![Effects & Conditions — the Silenced collapsible category](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/effects-settings.webp)
 
 - **Silenced** (collapsible) — "Configure which item types are blocked."
   - **Block Spells** (`silenced.blocksSpells`) — prevents casting Spell and NPC Spell items.
@@ -134,7 +158,7 @@ entry, which is a different thing from applying zero damage.
 
 **Configure HP Waves** · `hpWavesSettingsMenu` · `HpWavesSettingsApp`
 
-![HP Wave Animation — enable, default color, and ancestry color rows](images/hp-waves-settings.webp)
+![HP Wave Animation — enable, default color, and ancestry color rows](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/hp-waves-settings.webp)
 
 - **Enable HP Waves** — animated waves on character portraits that rise as HP decreases.
 - **Default Wave Color** — used when no ancestry match is found.
@@ -144,7 +168,7 @@ entry, which is a different thing from applying zero damage.
 
 **Configure Activities** · `travelActivitiesMenu` · `TravelActivitiesSettingsApp`
 
-![Travel Activities — reorderable activity rows with abilities and banner images](images/travel-activities-settings.webp)
+![Travel Activities — reorderable activity rows with abilities and banner images](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/travel-activities-settings.webp)
 
 Travel/camping activities shown in the Party Sheet Travel tab. Rows are
 reorderable (up/down) and removable.
@@ -156,7 +180,7 @@ reorderable (up/down) and removable.
 
 **Configure Speeds** · `travelSpeedsMenu` · `TravelSpeedsSettingsApp`
 
-![Travel Speeds — the default Slow, Normal, Fast rows](images/travel-speeds-settings.webp)
+![Travel Speeds — the default Slow, Normal, Fast rows](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/travel-speeds-settings.webp)
 
 Travel speeds shown in the Party Sheet Travel tab; defaults are Slow, Normal,
 and Fast. Per row: **Speed Name** and hidden **Key**. **Add Speed** and
@@ -166,7 +190,7 @@ and Fast. Per row: **Speed Name** and hidden **Key**. **Add Speed** and
 
 **Configure Weather Table** · `partyWeatherTableMenu` · `PartyWeatherSettingsApp`
 
-![Party Weather — RollTable selection](images/party-weather-settings.webp)
+![Party Weather — RollTable selection](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/party-weather-settings.webp)
 
 - **Weather RollTable** (`tableUuid`) — link a Foundry RollTable (world or compendium) used by the party sheet weather tab, or leave unset.
 
@@ -174,7 +198,7 @@ and Fast. Per row: **Speed Name** and hidden **Key**. **Add Speed** and
 
 **Edit Inventory CSS** · `inventoryStylesMenu` · `InventoryStylesApp`
 
-![Inventory Item Styles — theme editor with per-category tabs](images/inventory-styles.webp)
+![Inventory Item Styles — theme editor with per-category tabs](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/inventory-styles.webp)
 
 Theme editor that restyles inventory items in the actor sheet, applied per item
 category (each category has its own tab, enable toggle, and priority slider).
@@ -191,7 +215,7 @@ category (each category has its own tab, enable toggle, and priority slider).
 
 **Sheet Style Editor** · `sheetEditorMenu` · `SheetEditorConfig`
 
-![Sheet Style Editor — border pickers, tweaking fields, and text colors](images/sheet-style-editor.webp)
+![Sheet Style Editor — border pickers, tweaking fields, and text colors](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/sheet-style-editor.webp)
 
 Real-time-preview theme editor for the whole character sheet. Border and panel
 categories show a searchable thumbnail grid of bundled images; tweaking
@@ -210,7 +234,7 @@ categories expose numeric/select/color fields. Changes apply live.
 
 **Manage Packs** · `decorDungeondraftPacksMenu` · stub that opens `DDPackSettingsApp`
 
-![Dungeondraft Decor Packs — import panel with the empty state](images/decor-packs-settings.webp)
+![Dungeondraft Decor Packs — import panel with the empty state](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/decor-packs-settings.webp)
 
 Import, enable, or hide Dungeondraft object packs in the SDX Decor tray. The
 settings entry is a stub that immediately opens the real pack-manager window
@@ -220,7 +244,7 @@ settings entry is a stub that immediately opens the real pack-manager window
 
 **Light Templates** · `customLightTemplatesMenu` · `LightTemplateEditor`
 
-![Light Templates — the candle and torch defaults](images/light-templates.webp)
+![Light Templates — the candle and torch defaults](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/light-templates.webp)
 
 Custom light templates for items (the "Custom" option in item light settings).
 
@@ -241,7 +265,7 @@ actor sheet header button.
 
 **Manage Carousing Tables** · `carousingTablesMenu` · `CarousingTablesApp` (Original) / `ExpandedCarousingTablesApp` (Expanded)
 
-![Carousing Tables — the expanded editor with mode switch and custom tables](images/carousing-tables-settings.webp)
+![Carousing Tables — the expanded editor with mode switch and custom tables](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/carousing-tables-settings.webp)
 
 One editor hosts both modes via an in-window (and overlay-header) switch, and
 opens on the mode selected in **Carousing Mode**. Tables can link live Foundry
@@ -259,7 +283,7 @@ linked tables are re-resolved at roll time.
 
 **Manage Creature Types** · `manageCreatureTypes` · `CreatureTypesApp`
 
-![Manage Creature Types — the type list with export, import, reset, and bake](images/creature-types-settings.webp)
+![Manage Creature Types — the type list with export, import, reset, and bake](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/creature-types-settings.webp)
 
 Editor for the creature-type mapping used by NPC sheets (displayed type name,
 mapping to system types).
@@ -272,7 +296,7 @@ mapping to system types).
 
 **Configure Pin Styles** · `pinStyleEditorMenu` · `PinStyleEditorApp`
 
-![Pin Style Editor — preview, visibility, shape, colors, and label options](images/pin-style-editor.webp)
+![Pin Style Editor — preview, visibility, shape, colors, and label options](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/pin-style-editor.webp)
 
 World defaults for journal pins; also opens for a single selected pin. Live
 preview at the top.
@@ -292,7 +316,7 @@ preview at the top.
 
 **Configure Coordinates** · `sdxCoordsMenu` · `SDXCoordsSettingsApp`
 
-![Map Coordinates Settings — appearance, labels, and click coordinate](images/map-coordinates-settings.webp)
+![Map Coordinates Settings — appearance, labels, and click coordinate](https://raw.githubusercontent.com/wiki/DimitroffVodka/shadowdark-extras/images/map-coordinates-settings.webp)
 
 Coordinate overlay for hex maps, stored in `sdxCoordsSettings`.
 
@@ -426,7 +450,7 @@ never appear in Configure Settings:
 - **Sheet editor style vars** — ~40 keys: `sheetBorderStyle`, `borderWidth`, `borderImage*`, `sdBoxBorder*`, `journalBorder*`, `conditionModalBorder*`, `abilityPanelStyle`, `acPanelStyle`, `statPanelStyle`, the text/background color fields, `enableEnhancedDetails`, and the rest of the Sheet Style Editor outputs
 - **Animation FX** — `animationFxEnabled`, `animationFxTriggerOn`, `animationFxConfig`, `animationFxAmbient`, `animationFxCategory_*`, `animationFxClientScale`, `animationFxSoundEnabled`, `animationFxVolume`, `animationFxSeeded`
 - **Hex and toolbar** — `hexPainter.customTileWidth`, `hexPainter.customTileHeight`, `hexPainter.poiScale`, `drawing.toolbar.*` (8 keys)
-- **Other** — `sheetLockConfig`, `tom-dataVersion`, `tom-scenes`, `tom-folders`, `marchingModeLeader`, `marchingModeEnabled`, `currentFormation`, `mlSliders`, `contentRegistry`, `pinFoldersWorld`, `itemacroMigrationDone`, `webpMigrationDone`, `webpPackSweepDone`
+- **Other** — `sheetLockConfig`, `tom-dataVersion`, `tom-scenes`, `tom-folders`, `marchingModeLeader`, `marchingModeEnabled`, `currentFormation`, `mlSliders`, `contentRegistry`, `pinFoldersWorld`, `itemacroMigrationDone`, `webpMigrationDone`, `webpPackSweepDone`, `disabledFeatures` (Feature Manager state — world, hidden, reload required)
 
 Hex tile dimensions, POI scale, dungeon level sliders, marching state,
 formation state, the content registry, and pin folders are all internal,

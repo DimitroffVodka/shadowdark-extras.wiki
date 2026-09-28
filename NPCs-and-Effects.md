@@ -72,8 +72,9 @@ See [Spell Automation](https://github.com/DimitroffVodka/shadowdark-extras/wiki/
 ## Mysterious Casting
 
 The GM sees a mask toggle in the NPC sheet header. Off, rolls and cards appear
-normally. On, public output gets replaced by the configured mysterious-casting
-text while the GM keeps every hidden detail.
+normally. On, players see the configured mysterious-casting text in place of the
+card, while the GM sees the full card in chat: the roll, success or failure,
+damage, and effects.
 
 That state lives in memory on purpose, which makes it a tactical reveal mode
 rather than permanent actor data. Toggle it again after a reload if you need it
@@ -110,6 +111,15 @@ template effects, or straight onto actor effects.
 The module supports predefined advantages and disadvantages, spell-related
 modifiers, and special effects such as Glassbones where the pack includes them.
 Inspect an effect before you drop it on a homebrew actor.
+
+**Stat damage.** *STR damage*, *DEX damage*, *CON damage*, *INT damage*, *WIS
+damage* and *CHA damage* each take 1 point off that ability until healed. Drop
+one on a character, or into a weapon's on-hit effects or an NPC Feature or
+Special Attack Activity so a homebrew monster deals it on a hit; drop it twice
+for 2 points. Spell and NPC Spell slots take Effect items only. With Shadowdark
+Enhancer installed they are its tracked stat damage, so whatever heals Enhancer's
+stat damage heals them, such as its API or a camping rest that calls it.
+Without it, nothing heals them automatically: delete the effect.
 
 ## Source requirements
 

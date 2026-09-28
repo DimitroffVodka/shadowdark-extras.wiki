@@ -110,7 +110,25 @@ first. NPC entries carry spawn counts for encounter placement.
 | **Members** | Roster, HP/AC/level/slots/abilities/effects, place tokens, award XP/coins, sync light |
 | **Inventory** | Shared items and treasury, slot maximum, transfers, even coin division |
 | **Travel** | Assign camping tasks, resolve a complete rest, roll weather, and choose a travel speed |
+| **Quests** | The party's quests from Shadowdark Enhancer's quest log (only with Enhancer) |
 | **Description** | Shared party notes |
+
+### Quests and the quest tracker
+
+With Shadowdark Enhancer installed, the party sheet has a **Quests** tab. It
+lists the quests assigned to the party and the personal quests of its members,
+grouped as Available, Active, Completed and Failed, each with its objectives.
+Click a quest to open its journal entry. The GM also sees Hidden quests;
+players never do. The tab is read-only: quests are created, changed and paid
+out in Enhancer's Quest Log, and the tab follows those changes as they happen.
+When Enhancer keeps a rumor ledger, **Rumors heard** is listed under the
+quests, newest first.
+
+Each player can also turn on **Quest Tracker** in the module settings: a small
+movable panel with the party's Active quests and their objectives. It follows
+the party whose token is on the current scene, else the party the player's
+character is in. It is off by default. Without Enhancer there is no Quests
+tab and no tracker setting.
 
 ### Group actions
 
@@ -177,7 +195,29 @@ and the Party-token light are both cleaned up.
 A successful full rest restores HP to maximum, refreshes lost spells, expended
 class abilities, and lost wand spells, and clears Unconscious. It costs a
 ration. On an interrupted rest, a camper also needs a successful interruption
-check unless their Bed Down task succeeded.
+check unless their Bed Down task succeeded. With Shadowdark Enhancer installed,
+it also heals all stat damage.
+
+**Grinder Mode** (core rulebook p. 111) is a world setting under Configure
+Settings, next to **Grinder hit dice** (1 to 4, default 1). With it on, a
+rested camper instead:
+
+- adds a roll of that many class hit dice to current HP, up to maximum. A
+  character with the Stout advantage (the system's HP-roll advantage key) rolls
+  each die with advantage;
+- rolls `1d4` and regains that many lost spells. When more are lost than the
+  roll, whoever plays the character picks which: its assigned user (an
+  Assistant GM included), otherwise a connected player who owns it. If no one
+  is connected, or they close the dialog, the GM picks. If they haven't
+  answered within two minutes, the GM picks and they get a whisper that a late
+  pick won't count;
+- still refreshes class ability uses and wand spells in full, and clears
+  Unconscious;
+- with Shadowdark Enhancer, heals 1 point of each damaged ability instead of all
+  of it.
+
+The summary card shows the HP roll and which spells came back. Cook's +2 HP
+works as on any rest.
 
 | Task | Automated result on success |
 |---|---|
@@ -195,8 +235,18 @@ check unless their Bed Down task succeeded.
 The **Weather** button draws the Party's configured RollTable. Pick that table
 with the adjacent gear button (GM only) or through **Configure Weather Table**
 in module settings, which will accept any available world or compendium
-RollTable. Leave it unset, or point it at a table that has gone missing, and SDX
-falls back to its built-in Shadowdark `1d6` weather check.
+RollTable. With no table set and an active Shadowdark Enhancer offering
+`overland.rollWeather`, the button uses Enhancer's stored weather and chat card.
+Only a GM can roll it; players see Enhancer's refusal. Clicking again while the
+weather still holds neither posts a card nor offers Predict. An accepted Predict
+rerolls through Enhancer, preserving the original roll's advantage.
+If the reroll succeeds but spending Predict cannot be confirmed, a persistent
+warning asks the GM to check the remaining uses and deduct that use if needed.
+Neither the reroll nor an uncertain consume write is retried automatically.
+
+Without that API, SDX uses its built-in Shadowdark `1d6` weather check. A custom
+table always wins; a missing or broken custom table keeps its existing warning
+and built-in fallback rather than switching to Enhancer.
 
 The selector only chooses a table. Edit the entries themselves through Foundry's
 normal RollTable sheet. Read-only compendium tables need to be imported or
@@ -206,6 +256,41 @@ weather result appears.
 
 Player-triggered Predict consumption goes through the same validation, written
 by the active GM.
+
+### Overland travel and camping
+
+With Shadowdark Enhancer's Overland API active, the Travel tab replaces the speed
+selector with a read-only travel status: today's date, weather and its expiry,
+hexes left and budget, travel method, and whether the party pushed. It remains
+visible between trips and updates when Enhancer's travel state changes. The old
+speed selection stays stored and returns when the integration is unavailable.
+
+Enhancer hands its camp to `game.modules.get("shadowdark-extras").api.camping.open`.
+This GM-only entry point opens the same camping window, with the travel day's
+members and Pushed boxes prefilled. A harsh climate raises Hunt to DC 18; harsh
+storms block it. Campers need the full requested meal (one or two pooled rations)
+or eat none. Mounts eat afterward, drawing from the party stash before member
+leftovers. Unfed campers take 1 CON stat damage when Enhancer provides that API;
+unfed mounts receive no automatic penalty.
+
+The caller can lock clock advancement off, as Enhancer does because it owns the
+travel clock. The promise resolves after the rest summary and cleanup, returning
+`{ completed: true, fed: { [actorId]: boolean }, mountsFed }`. Closing or declining
+returns `{ completed: false, fed: {}, mountsFed: 0 }`. These options do not change
+the Party sheet's own **Begin rest** rules or its default clock checkbox.
+
+If opening or confirming the window fails, the handoff settles as canceled.
+Supplies are rechecked before consumption and read back before granting recovery.
+If a failure occurs after supplies or benefits may already have changed, the API
+returns `{ completed: true, partial: true, error, fed, mountsFed }` to prevent
+Enhancer from repeating the camp and charging food or applying benefits twice.
+Here `completed` means the handoff is terminal, **not that every step succeeded**.
+A persistent error and chat warning tell the GM to reconcile the unfinished food,
+recovery or stat-damage steps manually. `fed` and `mountsFed` are reported only
+after the entire food-consumption plan has been confirmed; otherwise they are
+empty/zero, not guessed. A cleanup error never makes an applied rest retryable.
+Notification and chat failures cannot change a terminal result; chat is still
+attempted when the error notification fails.
 
 ---
 

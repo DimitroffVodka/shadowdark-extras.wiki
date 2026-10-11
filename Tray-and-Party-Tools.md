@@ -89,6 +89,17 @@ SDX also adds **Party** to the Create Actor type list. Internally it's a flagged
 NPC wearing a dedicated Party sheet, which keeps it compatible with the
 Shadowdark actor model while adding group behavior on top.
 
+The Party sheet uses Foundry's ApplicationV2 framework. Its **⋯** header menu
+contains sheet and ownership configuration, token configuration, and optional
+**Medkit** and **Notes** tools. The GM's sheet padlock remains in the header.
+Existing Party actors do not need to be recreated or change their sheet selection.
+
+Changing the Party requires **Owner** permission on the Party actor. Owning a
+character in its roster alone does not allow travel edits, drops onto the Party
+or weather changes. Read-only viewers keep those controls disabled; the GM
+relay checks Party ownership too. Existing member-ownership checks still apply
+to player travel choices.
+
 Create one from the Actors sidebar:
 
 1. Click **Create Actor**.
@@ -122,7 +133,7 @@ Click a quest to open its journal entry. The GM also sees Hidden quests;
 players never do. The tab is read-only: quests are created, changed and paid
 out in Enhancer's Quest Log, and the tab follows those changes as they happen.
 When Enhancer keeps a rumor ledger, **Rumors heard** is listed under the
-quests, newest first.
+quests, newest first, and it updates as rumors are given.
 
 Each player can also turn on **Quest Tracker** in the module settings: a small
 movable panel with the party's Active quests and their objectives. It follows
@@ -156,11 +167,13 @@ Party actor itself never needs player ownership. That path wants an active GM
 and SocketLib. Several characters can work the same task, and the GM can set a
 separate DC per task. The default is 12.
 
-Click a task header for an isolated task roll. That opens the cinematic SDX
-Roller for the assigned characters without touching camping supplies, rest
-recovery, or task rewards. The activity's configured banner image shows up in
-the roll overlay and the recap. Camping tasks launch from the Party sheet, which
-is where the assigned actors, abilities, DC, and rest context come from.
+Click a task header for an isolated task roll. The GM's click rolls the assigned
+characters at once and posts one chat card, without touching camping supplies,
+rest recovery, or task rewards (the **Camp rolls** setting below can bring back
+the cinematic SDX Roller overlay, which shows the activity's configured banner
+image; a player's click always opens the overlay, so they roll their own tile).
+Camping tasks launch from the Party sheet, which is where the assigned actors,
+abilities, DC, and rest context come from.
 
 Task names, allowed abilities, descriptions, campfire requirements, and banner
 art are all editable through **Configure Travel Activities**. The speed list
@@ -171,12 +184,18 @@ lives in **Configure Travel Speeds**.
 The GM clicks **Begin Rest** on the Travel tab to run the whole procedure:
 
 1. Choose the participating campers, task and ability for each, and any
-   task-specific choice.
+   task-specific choice. Under each Task select the window shows what the task
+   does, its own description as set in Configure Travel Activities, and one line
+   of what it rolls, such as `WIS · DC 12`. The line follows the Task and Ability
+   selects. It reads `DC 18` for Hunt on a harsh day, and says when a starred
+   task rolls at disadvantage until there is a campfire.
 2. Light a campfire with three pooled unused torches, assign someone to gather
    Firewood, or go without a fire.
-3. Resolve each occupied task as one grouped SDX roll. Firewood goes first when
-   the campfire needs it.
-4. Resolve the extra checks for an interrupted rest when you've selected that.
+3. Roll each occupied task's group in one pass, with no overlay, and post one
+   chat card per task with the DC and every camper's total. Firewood goes first
+   when the campfire needs it.
+4. Roll the extra checks for an interrupted rest the same way when you've
+   selected that.
 5. Apply successful Hunt results before checking the party's food, then consume
    one ration per eligible camper.
 6. Optionally advance world time eight hours, apply rest recovery and task
@@ -186,6 +205,14 @@ Torch spending is deterministic. Unused torches in Party inventory go first,
 then camper inventories in the order the planner shows them. Torches already
 burning are left alone. Rations come out of each camper's own inventory first,
 then Party inventory, then another camper's pooled supply.
+
+**Camp rolls** is a world setting under Configure Settings. **Instant**, the
+default, rolls the camp as above, and a Party sheet task header the same way.
+**Cinematic** opens the full-screen roll overlay for each task in turn, and for
+the dawn's interruption checks, and each character's tile is clicked to roll.
+The SDX Roller window always uses the overlay. The camp's order, DCs and results are the
+same either way, and the totals mean the same thing: both modes build each
+check through the same code.
 
 With no campfire, tasks marked with the flame icon roll at disadvantage during
 the complete procedure. A successful Firewood check gets the fire going before
